@@ -122,10 +122,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    const savedToken = localStorage.getItem('dev_admin_token');
-    if (savedToken === 'dev-mock-admin-token') {
-      signInAsDevAdmin().finally(() => setLoading(false));
-      return;
+    if (import.meta.env.DEV) {
+      const savedToken = localStorage.getItem('dev_admin_token');
+      if (savedToken === 'dev-mock-admin-token') {
+        signInAsDevAdmin().finally(() => setLoading(false));
+        return;
+      }
     }
 
     const unsub = onAuthStateChanged(auth, async (user) => {
@@ -161,6 +163,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const signInAsDevAdmin = useCallback(async () => {
+    if (!import.meta.env.DEV) return;
     const mockToken = 'dev-mock-admin-token';
     setIdToken(mockToken);
     localStorage.setItem('dev_admin_token', mockToken);

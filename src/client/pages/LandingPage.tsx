@@ -320,14 +320,16 @@ export function LandingPage({
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              onClick={() => signInAsDevAdmin()}
-              className="px-3.5 py-2 text-xs font-semibold bg-emerald-600/90 hover:bg-emerald-500 text-white rounded-lg border border-emerald-500/40 shadow-lg shadow-emerald-600/20 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5"
-              title="Instant Admin Access (Bypass Firebase for Local Testing)"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Admin Console (Dev Mode)</span>
-            </button>
+            {import.meta.env.DEV && (
+              <button
+                onClick={() => signInAsDevAdmin()}
+                className="px-3.5 py-2 text-xs font-semibold bg-emerald-600/90 hover:bg-emerald-500 text-white rounded-lg border border-emerald-500/40 shadow-lg shadow-emerald-600/20 transition-all whitespace-nowrap shrink-0 flex items-center gap-1.5"
+                title="Instant Admin Access (Bypass Firebase for Local Testing)"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" />
+                <span>Admin Console (Dev Mode)</span>
+              </button>
+            )}
             <button
               onClick={handlePrimaryCta}
               className="px-4 py-2 text-xs font-semibold bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white rounded-lg shadow-lg shadow-blue-600/25 transition-all whitespace-nowrap shrink-0"
