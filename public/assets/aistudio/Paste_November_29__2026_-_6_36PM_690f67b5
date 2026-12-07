@@ -1,0 +1,1556 @@
+# MASTER BUILD PROMPT — INCORRUPT FaceAuth SDK
+## Commercial Enterprise Face Authentication Platform
+### Company: INCORRUPT PRIVATE LIMITED
+
+Act as a senior software architect, biometric authentication engineer, backend developer, frontend developer, security engineer, database architect, and SDK developer.
+
+Build a complete, production-oriented commercial Face Authentication SDK platform named **INCORRUPT FaceAuth SDK**, owned and operated by **INCORRUPT PRIVATE LIMITED**.
+
+This is a complete commercial product intended to be sold to other companies. Build real, functional features with a secure backend and database. Do not create a presentation-only dashboard or fake demonstration system.
+
+IMPORTANT:
+- First inspect the existing project, its architecture, code, database, and implemented features.
+- Preserve existing working functionality.
+- Do not unnecessarily replace, delete, or rewrite working code.
+- Do not drop or recreate an existing database.
+- Use safe migrations and backward-compatible changes.
+- Do not introduce mock API responses, random verification scores, fake success messages, or nonfunctional buttons.
+- Do not claim a feature is complete unless it is implemented and tested.
+- If a required feature needs an external service, model, credential, or platform-specific component that is unavailable, clearly identify the dependency and implement the appropriate integration interface without pretending it works.
+- Build in small, verifiable stages. Run type checks, builds, and tests after changes.
+
+---
+
+# 1. PRODUCT ARCHITECTURE
+
+Build these main components:
+
+1. Owner / Super Admin Portal
+2. Client Portal
+3. FaceAuth Authentication Engine
+4. Face Enrollment System
+5. Face Verification System
+6. Face Login System
+7. Liveness Detection and Anti-Spoofing
+8. Duplicate Face Detection
+9. API and License Management
+10. Application Binding and Transfer System
+11. Payment and Subscription System
+12. GPS and Device Monitoring
+13. Verification History and Deletion Management
+14. SDK Package Management
+15. Complete Integration Documentation
+16. Security, Audit, and Analytics System
+
+Use a modular architecture with clear separation between frontend, backend, authentication engine, database, and SDK integrations.
+
+Recommended architecture:
+- Frontend: React with TypeScript.
+- Backend: Node.js with TypeScript.
+- Database: PostgreSQL.
+- API: REST APIs with versioning.
+- Authentication: Secure session or token-based authentication.
+- SDKs: TypeScript, Android Kotlin, iOS Swift, Flutter, React Native.
+
+Adapt these choices to the existing project if a working architecture is already established.
+
+---
+
+# 2. OWNER / SUPER ADMIN PORTAL
+
+There must be only ONE platform Owner organization: INCORRUPT PRIVATE LIMITED.
+
+The Owner / Super Admin Portal belongs exclusively to authorized platform administrators.
+
+Create a secure, separate Owner Portal with:
+
+- Dashboard
+- Client Management
+- Application Management
+- License Management
+- API Key Management
+- Application Transfer Management
+- Face Verification Monitoring
+- Duplicate Face Alerts
+- Deletion Request Management
+- Payment Management
+- Subscription Plans
+- API Analytics
+- Device Monitoring
+- GPS Monitoring
+- Security Events
+- SDK Package Management
+- Documentation Management
+- Support Management
+- Admin Users and Roles
+- System Settings
+- Audit Logs
+
+## Owner Dashboard
+
+Show real database-driven statistics:
+
+- Total clients
+- Active clients
+- Suspended clients
+- Registered applications
+- Active applications
+- Active and expired licenses
+- Total API requests
+- Successful API requests
+- Failed API requests
+- Total face enrollments
+- Successful face verifications
+- Failed face verifications
+- Duplicate face alerts
+- Pending deletion requests
+- Active devices
+- Pending payments
+- Approved payments
+- Total revenue
+
+All metrics must come from real backend data. Do not use hardcoded numbers.
+
+## Client Management
+
+Owner can:
+
+- View all clients.
+- View client profile and company information.
+- Activate or suspend clients.
+- View client applications.
+- View subscriptions and payments.
+- View licenses and API key status.
+- View application binding.
+- View API usage.
+- View verification statistics.
+- View device activity.
+- View SDK versions.
+- View transfer history.
+- View security alerts.
+- View deletion requests.
+- Configure client quotas and limits.
+
+## Admin Security
+
+- Only authorized Owner accounts can access the Owner Portal.
+- No public signup may create an Owner or Super Admin account.
+- Never expose Owner credentials or role-switching controls to clients.
+- Use server-side role-based access control.
+- Protect all Owner APIs, not just frontend routes.
+- Unauthorized users receive HTTP 403.
+- Add secure password handling, MFA support, login protection, session management, and audit logs.
+
+---
+
+# 3. CLIENT PORTAL
+
+Create a separate Client Portal.
+
+Client navigation:
+
+- Overview
+- My Application
+- API Key Management
+- License & Subscription
+- Live FaceAuth Tester
+- Face Verification History
+- Duplicate Face Alerts
+- Deletion Requests
+- API Usage Analytics
+- Devices & Sessions
+- GPS & Security
+- SDK Packages
+- Integration Documentation
+- Billing & Payments
+- Support
+- Account Settings
+
+## Important Client Security Rule
+
+Ordinary clients must NEVER see:
+
+- Switch to Super Admin
+- Switch to Owner
+- Super Admin login links
+- Owner dashboard navigation
+- Global client records
+- Other companies' data
+- Platform-wide payment records
+- Global license management
+- Owner system settings
+
+Remove any existing "Switch to Super Admin" option from the Client Portal.
+
+A normal signup must always create a CLIENT role.
+
+Only an authorized Owner can create or assign Owner/Admin roles through a protected backend process.
+
+Hiding a button is not sufficient. Enforce authorization on every backend route.
+
+Client A must never access Client B's information, even by changing IDs in API requests.
+
+Every tenant-specific database query must enforce client ownership.
+
+---
+
+# 4. CLIENT ACCOUNT, SUBSCRIPTION, LICENSE AND APPLICATION RULES
+
+This is a critical commercial business rule. Implement it exactly.
+
+Each Client account can have:
+
+- One active subscription
+- One active license
+- One active API credential
+- One active application binding at a time
+
+A client can use the same account, license, and API credential with only ONE active logical application at a time.
+
+## Application Transfer
+
+Example:
+
+A client currently uses Application A.
+
+The client wants to move the existing license to Application B.
+
+Provide a secure Application Transfer feature.
+
+When a transfer succeeds:
+
+1. Application A becomes unauthorized immediately.
+2. Application B becomes the only active application.
+3. The existing subscription remains unchanged.
+4. The existing license remains unchanged.
+5. The same expiry date remains unchanged.
+6. Remaining quota is preserved.
+7. Existing billing history remains unchanged.
+8. Old sessions and application tokens are invalidated.
+9. The transfer is recorded in audit logs.
+10. Application A must no longer be able to call protected APIs.
+
+A new subscription must NOT be required for a legitimate transfer.
+
+Transfers must be atomic database transactions. If transfer fails, roll back completely.
+
+Never allow both applications to work simultaneously.
+
+## Transfer Configuration
+
+Owner can configure:
+
+- Enable/disable transfers.
+- Maximum transfer count.
+- Transfer cooldown.
+- Transfer history.
+- Transfer reason.
+- Manual approval requirement.
+- Suspicious transfer alerts.
+
+Client can see transfer availability, remaining transfer count, previous transfers, and transfer status.
+
+## Separate Simultaneous Applications
+
+If a client wants two independent applications to work simultaneously, they must create a second account and purchase a separate subscription and license.
+
+Do not bypass this rule.
+
+## Multiple Platforms Under One Application
+
+Web, Android, iOS, Flutter, and React Native builds may belong to the same logical application when explicitly registered as platforms/builds of that application.
+
+Do not automatically count each platform build as a separate application.
+
+Validate each registered platform identity.
+
+Examples:
+
+- Web domain and allowed origins.
+- Android package name and signing certificate fingerprint.
+- iOS bundle identifier.
+- Registered platform/build identity.
+
+Do not trust an application ID supplied by the client without validating it against the server-side application binding.
+
+---
+
+# 5. API KEY MANAGEMENT
+
+Each client account has only ONE active API credential at a time.
+
+Implement:
+
+- API key generation.
+- Secure one-time key display.
+- Copy key button.
+- Show/hide key.
+- Download TXT.
+- Download JSON.
+- Key creation date.
+- Last-used date.
+- Key status.
+- Key rotation.
+- Revocation.
+- Usage history.
+- Audit history.
+
+IMPORTANT SECURITY:
+
+- Generate cryptographically secure random API keys.
+- Show the plaintext key only once when generated.
+- Store only a secure hash of the API key on the server.
+- Never store plaintext API keys in the database.
+- Never expose API keys in logs.
+- Never recover or display an old plaintext key.
+- Rotation invalidates the previous key immediately.
+- Only the newly generated key is active.
+- Retain non-sensitive key history for audit.
+
+If an API key has been exposed, provide a rotation process.
+
+API authentication must validate:
+
+1. API key.
+2. Client account status.
+3. Subscription status.
+4. License status.
+5. Current application binding.
+6. Application identity.
+7. Registered platform identity.
+8. Quota and usage limits.
+
+A public mobile API key must not be treated as a secret capable of proving application identity by itself.
+
+---
+
+# 6. LICENSE MANAGEMENT
+
+Implement a proper license system.
+
+License information:
+
+- License ID
+- Client ID
+- Application ID
+- Plan ID
+- License key
+- License status
+- Start date
+- Expiry date
+- API quota
+- Face verification quota
+- Device limit
+- Allowed platforms
+- GPS access
+- Liveness access
+- Feature permissions
+- Transfer eligibility
+- Created date
+- Last-used date
+
+License statuses:
+
+- Active
+- Pending
+- Expired
+- Suspended
+- Revoked
+- Cancelled
+
+Backend must validate licenses on protected operations.
+
+Provide secure activation, validation, renewal, suspension, and revocation APIs.
+
+---
+
+# 7. FACE AUTHENTICATION ENGINE
+
+Build real face authentication functionality.
+
+Required operations:
+
+- Face detection
+- Face landmark extraction
+- Face alignment
+- Face quality assessment
+- Face embedding generation
+- Face enrollment
+- 1:1 face verification
+- Face login
+- 1:N duplicate face detection
+- Face matching
+- Liveness verification
+- Anti-spoofing
+
+Use an appropriate real face recognition model and a maintainable model integration architecture.
+
+Landmark detection alone is NOT face recognition.
+
+Do not use random similarity values or hardcoded verification results.
+
+Do not mark a user verified just because a face is visible in the camera.
+
+A successful verification must require actual configured model processing and the appropriate backend result.
+
+Use a consistent embedding format and versioning strategy.
+
+Configure:
+
+- Face match threshold.
+- Enrollment quality threshold.
+- Liveness threshold.
+- Minimum face size.
+- Maximum face angle.
+- Blur threshold.
+- Lighting threshold.
+- Occlusion checks.
+- Multiple-face rejection.
+
+Handle model version upgrades carefully so old biometric templates do not silently become incompatible.
+
+If a required recognition or liveness model is not available, clearly show that the feature requires model integration rather than returning fake success.
+
+---
+
+# 8. FACE ENROLLMENT
+
+Create a complete face enrollment workflow.
+
+1. Client sends an enrollment request.
+2. Backend validates API credential.
+3. Backend validates license and application binding.
+4. User consent is collected.
+5. Camera permission is checked.
+6. Face is detected.
+7. Face quality is checked.
+8. Liveness is performed when enabled.
+9. Face embedding is generated.
+10. Duplicate face detection is performed.
+11. Biometric template is securely stored.
+12. Enrollment result is returned.
+
+Required fields:
+
+- Client ID
+- Application ID
+- External User ID
+- Enrollment ID
+- Timestamp
+- Platform
+- SDK version
+- Device ID
+- Status
+
+External User ID is provided by the client application.
+
+A single client must not be able to enroll the same face under multiple External User IDs without a controlled resolution process.
+
+---
+
+# 9. FACE VERIFICATION AND FACE LOGIN
+
+Implement:
+
+- 1:1 verification against an enrolled External User ID.
+- Face login where permitted.
+- Real biometric matching.
+- Liveness validation.
+- Quality validation.
+- Verification history.
+- Proper success and failure reasons.
+
+Verification must check:
+
+- Client ownership.
+- Application binding.
+- License.
+- API credential.
+- External User ID.
+- Enrollment existence.
+- Face quality.
+- Liveness.
+- Actual face match result.
+
+Return structured API responses with:
+
+- Verification ID
+- Result
+- External User ID
+- Match status
+- Liveness status
+- Quality status
+- Processing time
+- Timestamp
+- Error code
+- Request ID
+
+Never expose biometric templates or raw face embeddings through public API responses.
+
+---
+
+# 10. LIVENESS DETECTION AND ANTI-SPOOFING
+
+Build active liveness challenges.
+
+Supported challenges:
+
+- Look straight.
+- Turn left.
+- Turn right.
+- Look up.
+- Look down.
+- Blink.
+- Smile.
+- Return to center.
+
+Features:
+
+- Randomized challenge sequence.
+- Configurable challenge order.
+- Challenge timeout.
+- Retry limit.
+- Liveness threshold.
+- Motion validation.
+- Spoof detection.
+- Replay/photo detection.
+- Screen/video replay detection where supported.
+- Face obstruction detection.
+- Session expiry.
+
+Do not treat simple face presence or blinking alone as strong anti-spoofing.
+
+Use an appropriate liveness model and clearly distinguish supported protection levels.
+
+---
+
+# 11. DUPLICATE FACE DETECTION
+
+This is a critical feature.
+
+When a new face is enrolled, compare its embedding against existing biometric templates within the same client account.
+
+## Same Client Duplicate
+
+Example:
+
+Existing enrollment:
+
+External User ID: USER1001
+
+A client tries to enroll the same face under:
+
+External User ID: USER2002
+
+The system must:
+
+1. Detect the duplicate using the configured high-confidence threshold.
+2. Block the new enrollment.
+3. Return the existing External User ID to the authorized same client.
+4. Display a duplicate alert.
+5. Speak the duplicate warning.
+6. Notify the Owner.
+7. Save the event in Duplicate Face Monitoring.
+8. Record an audit event.
+
+Hindi voice message:
+
+"यह चेहरा पहले से रजिस्टर है। यह चेहरा User ID [EXTERNAL_USER_ID] पर पहले से रजिस्टर है। कृपया सही User ID की जाँच करें।"
+
+English voice message:
+
+"This face is already registered under User ID [EXTERNAL_USER_ID]. Please check the correct User ID."
+
+Hinglish voice message:
+
+"Ye face pehle se User ID [EXTERNAL_USER_ID] par registered hai. Kripya correct User ID check karein."
+
+## Cross-Client Duplicate
+
+If a face matches a record belonging to another company:
+
+- Never disclose the other company's identity.
+- Never disclose the other company's External User ID.
+- Show a generic restricted duplicate alert.
+- Notify the authorized Owner.
+- Store the event securely for authorized review.
+
+Use high-confidence thresholds and manual review for ambiguous matches to reduce false positives.
+
+Never expose raw biometric embeddings in alerts.
+
+---
+
+# 12. VOICE INSTRUCTIONS — HINDI, ENGLISH AND HINGLISH
+
+The application must provide complete voice guidance.
+
+Supported languages:
+
+- Hindi
+- English
+- Hinglish
+
+Use native Android/iOS text-to-speech where appropriate and browser speech synthesis where supported.
+
+Show the same instructions as text on screen.
+
+## Required Voice Sequence
+
+1. "Face verification shuru hone wala hai. Kripya camera ki taraf dekhein."
+2. "Please look straight at the camera."
+3. "Please keep your face in the center."
+4. "Please blink your eyes."
+5. "Please turn your face left."
+6. "Please turn your face right."
+7. "Please look up."
+8. "Please look down."
+9. "Please return your face to the center."
+10. "Liveness check successful. Face matching is in progress."
+11. Speak the final result only after receiving the real backend response.
+
+Success:
+
+"Congratulations! Aapka face successfully verified ho gaya hai."
+
+Failure:
+
+"Face verification failed. Kripya dobara koshish karein."
+
+Duplicate:
+
+Use the duplicate warning messages defined in Section 11.
+
+## CRITICAL VOICE PLAYBACK BUG PREVENTION
+
+Voice instructions must never stop halfway or be cut off by the next instruction.
+
+Implement a reliable speech queue:
+
+- Each instruction must finish fully before the next starts.
+- Wait for the previous speech's onend callback.
+- Handle onstart, onend, and onerror.
+- Prevent duplicate speech calls.
+- Do not call speech cancellation unnecessarily.
+- Split long messages into sentence chunks and play sequentially.
+- Recover from speech errors.
+- Handle page visibility changes.
+- Handle component unmounting.
+- Handle camera initialization and verification state changes.
+- Prevent repeated prompts caused by frequent face detection events.
+- Provide a voice testing screen.
+- Provide language selection, voice preview, speed, and retry controls.
+- Ensure the final success voice is spoken only after a real successful verification result.
+
+Test the entire instruction sequence, not just the first sentence.
+
+---
+
+# 13. LIVE FACEAUTH TESTER
+
+Create a functional testing page in the Client Portal.
+
+Controls:
+
+- Start Camera
+- Stop Camera
+- Initialize License
+- Check API Connection
+- Enroll Face
+- Verify Face
+- Test Duplicate Face
+- Test Voice
+- Reset Test Session
+
+Show:
+
+- Live camera preview.
+- Face detection status.
+- Face landmarks status.
+- Face quality status.
+- Liveness challenge.
+- Current voice instruction.
+- API connection status.
+- License status.
+- Application binding status.
+- GPS status.
+- Verification result.
+- Error messages.
+- Request ID.
+
+Do not show a fake success state when no real backend response exists.
+
+The tester must use the client's actual authorized API credential and application binding.
+
+---
+
+# 14. CAMERA PERMISSIONS
+
+Implement proper camera permission handling.
+
+- Prefer the front camera on mobile devices.
+- Request permission only when required.
+- Display a clear explanation before permission requests.
+- Handle permission denied.
+- Provide a retry option.
+- Stop camera tracks when testing ends.
+- Release camera resources when leaving the page.
+- Prevent multiple camera sessions.
+- Handle camera unavailable errors.
+- Handle page refresh and session recovery safely.
+
+Do not bypass browser or operating-system permission controls.
+
+---
+
+# 15. GPS AND LOCATION MONITORING
+
+GPS must be configurable per subscription and client application.
+
+Features:
+
+- Enable/disable GPS.
+- Required or optional GPS.
+- Capture latitude and longitude when permitted.
+- Capture accuracy.
+- Capture timestamp.
+- Optional geofence.
+- Allowed geographic zones.
+- Location validation.
+- GPS unavailable status.
+- GPS permission status.
+- Location history subject to retention rules.
+
+If GPS is required and permission is denied, block the protected verification and display a clear error.
+
+If GPS is optional, allow the configured workflow to continue and record that GPS was unavailable.
+
+Do not pretend GPS is proof against spoofing.
+
+Use minimum necessary location data, access controls, and retention limits.
+
+---
+
+# 16. FACE VERIFICATION HISTORY
+
+Create a Client Portal history page.
+
+Display:
+
+- Verification ID
+- External User ID
+- Date and time
+- Success/failure
+- Face match status
+- Liveness status
+- GPS status
+- Platform
+- SDK version
+- Device ID
+- Processing time
+- Failure reason
+- Request ID
+
+Provide filtering by:
+
+- Date
+- External User ID
+- Result
+- Platform
+- Status
+
+Clients must only see their own records.
+
+---
+
+# 17. VERIFICATION DELETION REQUEST SYSTEM
+
+Clients must be able to request removal of eligible verification records.
+
+Create a "Request Deletion" action for eligible records.
+
+The client must select a reason:
+
+1. Incorrect Face Verification
+2. Duplicate Record
+3. Wrong User ID
+4. Test/Development Record
+5. User Requested Removal
+6. Privacy/Data Removal Request
+7. Other — explanation required
+
+Before submission, show a confirmation screen.
+
+Create:
+
+- Unique Deletion Request ID
+- Client ID
+- Application ID
+- Verification ID
+- Requester ID
+- Reason
+- Explanation
+- Submission timestamp
+- Status
+- Admin response
+- Completion timestamp
+
+Statuses:
+
+- Pending
+- Under Review
+- Approved
+- Rejected
+- Completed
+
+## Client Deletion Request Page
+
+Display all requests and their statuses.
+
+## Owner Deletion Management
+
+Owner can:
+
+- View requests.
+- Review details.
+- Approve.
+- Reject with a mandatory reason.
+- Mark completed.
+- Add an administrative response.
+- View audit history.
+
+## IMPORTANT DATA DELETION RULES
+
+Separate these data categories:
+
+1. Raw face images.
+2. Temporary images.
+3. Biometric embeddings/templates.
+4. Verification history.
+5. API usage logs.
+6. Billing and payment records.
+7. Minimal security/audit records.
+
+When deletion is approved:
+
+- Delete eligible biometric data using a secure deletion process or cryptographic erasure.
+- Delete eligible raw images and temporary files.
+- Apply documented retention policies to backups.
+- Preserve legally required billing or minimal audit information where justified.
+- Do not claim that backup copies are deleted immediately if they remain in retention storage.
+- Do not allow clients to erase usage or billing records merely to manipulate quotas or invoices.
+- Record actual deletion completion and scope.
+
+Enforce tenant isolation for every deletion operation.
+
+---
+
+# 18. SUBSCRIPTION PLANS
+
+Owner must be able to create and manage:
+
+- Free Developer / Sandbox
+- Monthly
+- Quarterly
+- Half-Yearly
+- Yearly
+- Lifetime
+- Enterprise / Custom
+
+For each plan configure:
+
+- Price
+- Currency
+- Duration
+- API request quota
+- Face verification quota
+- Enrollment quota
+- Device limit
+- Application binding limit
+- Allowed platforms
+- GPS availability
+- Liveness availability
+- Duplicate detection availability
+- Support level
+- Transfer allowance
+- Feature permissions
+- Renewal rules
+
+Do not hardcode plan values in the frontend.
+
+Load plan information from the database.
+
+---
+
+# 19. PAYMENT MANAGEMENT
+
+Support configurable payment methods:
+
+- UPI ID
+- UPI QR Code
+- Binance Pay ID
+- Binance wallet
+- USDT TRC20 wallet
+
+Owner can:
+
+- Add payment methods.
+- Edit payment methods.
+- Enable/disable methods.
+- Upload or replace QR images.
+- Configure payment instructions.
+- Configure supported currencies.
+- Review submitted payments.
+
+Client payment workflow:
+
+1. Select a subscription plan.
+2. Select an available payment method.
+3. View payment details.
+4. Complete external payment.
+5. Enter transaction reference.
+6. Upload payment screenshot if required.
+7. Submit payment request.
+8. See Pending status.
+
+Owner reviews and approves/rejects the request.
+
+Only an approved payment may activate paid production entitlements.
+
+Never trust a payment screenshot automatically.
+
+Never fabricate a successful payment.
+
+Maintain payment history and audit records.
+
+---
+
+# 20. API USAGE ANALYTICS
+
+Build real API analytics.
+
+Owner can filter by:
+
+- Client
+- Application
+- Date
+- Endpoint
+- Platform
+- SDK version
+- Success/failure
+- HTTP status
+- Error code
+
+Metrics:
+
+- Total API calls
+- Successful requests
+- Failed requests
+- Average latency
+- Request volume by day
+- Request volume by month
+- Quota consumption
+- Remaining quota
+- Authentication failures
+- Rate-limit events
+
+Client sees only their own usage.
+
+Use pagination and aggregation for large datasets.
+
+Do not expose sensitive payloads or biometric data in logs.
+
+---
+
+# 21. FACE VERIFICATION MONITORING
+
+Owner monitoring should display:
+
+- Verification ID
+- Client ID
+- Company
+- Application ID
+- Application name
+- External User ID
+- Timestamp
+- Platform
+- SDK version
+- Device ID
+- Verification result
+- Liveness result
+- Match result
+- Similarity score, only where appropriate
+- Processing duration
+- GPS status
+- Error code
+- Request ID
+
+Do not display raw face images or biometric embeddings in ordinary admin analytics.
+
+Use restricted access for any exceptional biometric review process.
+
+Minimize precise GPS exposure.
+
+---
+
+# 22. DEVICE AND SESSION MANAGEMENT
+
+Track authorized devices and sessions.
+
+Information:
+
+- Device ID
+- Client ID
+- Application ID
+- Platform
+- OS version
+- SDK version
+- First seen
+- Last seen
+- Session status
+- Security status
+
+Owner can configure:
+
+- Device limit
+- Device revocation
+- Session revocation
+- Suspicious device alerts
+- Login/session monitoring
+
+Client can see and manage eligible devices belonging to their account.
+
+Do not use device fingerprinting as a substitute for proper authentication.
+
+---
+
+# 23. SECURITY EVENTS AND AUDIT LOGS
+
+Record important events:
+
+- Login success/failure
+- API key creation
+- API key rotation
+- API key revocation
+- License activation
+- License expiry
+- Application transfer
+- Application binding changes
+- Face enrollment
+- Face verification
+- Duplicate detection
+- Deletion request
+- Deletion approval/rejection
+- Payment approval/rejection
+- Client suspension
+- Admin action
+- Permission denied
+- Suspicious API access
+
+Each audit record should contain:
+
+- Event ID
+- Actor
+- Role
+- Client ID where applicable
+- Action
+- Resource
+- Timestamp
+- Result
+- Request ID
+- Relevant non-sensitive metadata
+
+Make audit records tamper-resistant through appropriate access controls and append-only practices.
+
+Never log passwords, plaintext API keys, raw biometric templates, or unnecessary sensitive information.
+
+---
+
+# 24. SDK PLATFORMS
+
+Provide SDK integration support for:
+
+1. Web — TypeScript/JavaScript
+2. Android — Kotlin
+3. iOS — Swift
+4. Flutter — Dart plugin
+5. React Native — TypeScript/Native modules
+
+For each platform provide:
+
+- Actual SDK source/package.
+- Installation instructions.
+- Initialization.
+- API credential configuration.
+- License validation.
+- Application registration.
+- Camera permission.
+- GPS permission.
+- Face enrollment.
+- Face verification.
+- Face login.
+- Liveness.
+- Duplicate detection.
+- Voice instructions.
+- Error handling.
+- Release/version information.
+- Working sample application.
+- Integration tests.
+
+Do not create empty SDK packages that claim to work.
+
+Clearly identify native code and build dependencies.
+
+Where a platform package cannot yet be built in the current environment, state exactly what remains to be built and tested.
+
+---
+
+# 25. SDK PACKAGE MANAGEMENT
+
+Owner can manage:
+
+- SDK name
+- Platform
+- Version
+- Release notes
+- Package file
+- Release status
+- Minimum supported OS
+- Dependencies
+- SHA-256 checksum
+- Documentation
+- Deprecation status
+
+Client can download packages that their subscription permits.
+
+Ensure downloads are authorized and protected.
+
+---
+
+# 26. COMPLETE INTEGRATION DOCUMENTATION
+
+Create complete documentation in both Owner Portal and Client Portal.
+
+Documentation must include:
+
+- Product introduction.
+- Architecture overview.
+- Account registration.
+- Application registration.
+- License activation.
+- API key setup.
+- API authentication.
+- Web integration.
+- Android Kotlin integration.
+- iOS Swift integration.
+- Flutter integration.
+- React Native integration.
+- Camera permissions.
+- GPS permissions.
+- Face enrollment.
+- Face verification.
+- Face login.
+- Liveness challenges.
+- Duplicate face detection.
+- Voice guidance.
+- Verification history.
+- Deletion requests.
+- API response formats.
+- Error codes.
+- Security requirements.
+- SDK version compatibility.
+- Troubleshooting.
+- Working code examples.
+
+Documentation must match actual implemented APIs and SDK packages. Never document a nonexistent endpoint as working.
+
+---
+
+# 27. DATABASE DESIGN
+
+Use relational tables with appropriate foreign keys, indexes, constraints, and tenant isolation.
+
+Suggested entities:
+
+- users
+- roles
+- permissions
+- companies
+- clients
+- applications
+- application_platforms
+- subscriptions
+- subscription_plans
+- licenses
+- api_credentials
+- application_bindings
+- application_transfer_logs
+- devices
+- authentication_sessions
+- api_usage_logs
+- face_enrollments
+- biometric_templates
+- face_verification_logs
+- duplicate_detection_events
+- verification_deletion_requests
+- deletion_audit_logs
+- payment_records
+- payment_methods
+- notifications
+- security_events
+- sdk_packages
+- documentation_pages
+- support_tickets
+- audit_logs
+
+Add:
+
+- Foreign keys.
+- Unique constraints.
+- Appropriate indexes.
+- Tenant isolation.
+- Secure credential hashing.
+- Encryption for sensitive biometric information.
+- Transactional transfer operations.
+- Transactional key rotation.
+- Data retention controls.
+
+Do not delete existing production records during migration.
+
+---
+
+# 28. BACKEND API REQUIREMENTS
+
+Create versioned, documented APIs.
+
+Suggested endpoints include:
+
+Authentication:
+- POST /api/v1/auth/register
+- POST /api/v1/auth/login
+- POST /api/v1/auth/logout
+- GET /api/v1/auth/me
+
+Applications:
+- POST /api/v1/applications
+- GET /api/v1/applications/current
+- PATCH /api/v1/applications/current
+- POST /api/v1/applications/transfer
+
+API credentials:
+- POST /api/v1/api-keys
+- GET /api/v1/api-keys/status
+- POST /api/v1/api-keys/rotate
+- POST /api/v1/api-keys/revoke
+
+Licenses:
+- POST /api/v1/licenses/activate
+- GET /api/v1/licenses/status
+- POST /api/v1/licenses/validate
+
+Face:
+- POST /api/v1/face/enroll
+- POST /api/v1/face/verify
+- POST /api/v1/face/login
+- POST /api/v1/face/liveness
+- POST /api/v1/face/duplicate-check
+
+History:
+- GET /api/v1/verifications
+- GET /api/v1/verifications/:id
+
+Deletion:
+- POST /api/v1/deletion-requests
+- GET /api/v1/deletion-requests
+- GET /api/v1/deletion-requests/:id
+
+Analytics:
+- GET /api/v1/analytics/usage
+- GET /api/v1/analytics/verifications
+
+Payments:
+- GET /api/v1/plans
+- POST /api/v1/payments
+- GET /api/v1/payments/history
+
+Owner APIs must use a separate protected authorization layer.
+
+These are proposed endpoint names. Adapt them to the existing architecture if necessary. Every documented endpoint must have a real implementation and validation.
+
+---
+
+# 29. ERROR HANDLING
+
+Create consistent error responses.
+
+Examples:
+
+- INVALID_API_KEY
+- API_KEY_REVOKED
+- LICENSE_EXPIRED
+- LICENSE_SUSPENDED
+- APPLICATION_NOT_AUTHORIZED
+- APPLICATION_BINDING_MISMATCH
+- SUBSCRIPTION_INACTIVE
+- QUOTA_EXCEEDED
+- DEVICE_LIMIT_EXCEEDED
+- CAMERA_PERMISSION_DENIED
+- GPS_PERMISSION_DENIED
+- GPS_REQUIRED
+- FACE_NOT_DETECTED
+- MULTIPLE_FACES_DETECTED
+- FACE_QUALITY_TOO_LOW
+- LIVENESS_FAILED
+- FACE_MISMATCH
+- DUPLICATE_FACE_DETECTED
+- ENROLLMENT_NOT_FOUND
+- USER_ID_MISMATCH
+- TRANSFER_NOT_ALLOWED
+- TRANSFER_LIMIT_REACHED
+- UNAUTHORIZED
+- FORBIDDEN
+- INTERNAL_SERVER_ERROR
+
+Include human-readable messages and a request ID.
+
+Do not expose internal stack traces or sensitive biometric information to clients.
+
+---
+
+# 30. USER INTERFACE AND EXPERIENCE
+
+Build a modern, professional, premium enterprise interface.
+
+Design requirements:
+
+- Clean professional dashboard.
+- Responsive desktop, tablet, and mobile layout.
+- Consistent navigation.
+- Clear status indicators.
+- Search and filters.
+- Tables with pagination.
+- Loading states.
+- Empty states.
+- Confirmation dialogs.
+- Success and error notifications.
+- Accessible forms.
+- Clear permission explanations.
+
+Owner Portal and Client Portal must look like related parts of the same product but have distinct access and navigation.
+
+Do not create decorative controls that do nothing.
+
+Every button, form, filter, menu item, and action must perform its intended function or be clearly disabled with an explanation.
+
+---
+
+# 31. PRIVACY AND BIOMETRIC DATA PROTECTION
+
+Face data is highly sensitive.
+
+Implement privacy by design.
+
+- Obtain explicit user consent before biometric enrollment.
+- Provide a clear purpose notice.
+- Collect only necessary biometric information.
+- Avoid storing raw face images unless required and explicitly configured.
+- Encrypt biometric templates at rest.
+- Protect data in transit using HTTPS.
+- Use strict tenant isolation.
+- Restrict biometric access.
+- Never return raw templates to client applications.
+- Define retention and deletion policies.
+- Record consent and deletion events.
+- Prevent biometric data from appearing in ordinary logs.
+- Provide a process for data subject deletion requests.
+- Review applicable Indian privacy and data protection requirements before commercial deployment.
+
+Do not represent GPS or passive face detection as definitive proof of identity.
+
+---
+
+# 32. TESTING AND ACCEPTANCE CRITERIA
+
+Create automated tests for:
+
+## Owner Security
+- Client cannot access Owner Portal.
+- Client cannot call Owner APIs.
+- Client cannot create Owner accounts.
+- Unauthorized requests return 403.
+- Owner can access authorized management functions.
+
+## Tenant Isolation
+- Client A cannot read Client B records.
+- Client A cannot update Client B records.
+- Client A cannot delete Client B records.
+- Client A cannot view another company's biometric information.
+
+## API Keys and Licenses
+- Only one active API key per account.
+- Rotation revokes old key.
+- Revoked key is rejected.
+- Expired license is rejected.
+- Suspended client is rejected.
+- Incorrect application binding is rejected.
+
+## Application Transfer
+- Transfer from A to B works.
+- A becomes unauthorized immediately.
+- B becomes active.
+- Quota is preserved.
+- Expiry is preserved.
+- Subscription is preserved.
+- Failed transfer rolls back.
+- Both applications can never work simultaneously.
+
+## Face Authentication
+- Enrollment works with real model processing.
+- Verification works against enrolled identity.
+- Incorrect face fails.
+- Low-quality face is rejected.
+- Liveness failure is rejected.
+- Duplicate same-client enrollment is blocked.
+- Existing External User ID is correctly returned to the same authorized client.
+- Cross-client identity is not disclosed.
+
+## Voice
+- Every instruction plays fully.
+- Instructions play in sequence.
+- No repeated prompts.
+- Errors recover correctly.
+- Hindi, English, and Hinglish are tested.
+- Success is spoken only after actual successful backend verification.
+
+## GPS and Camera
+- Permission granted.
+- Permission denied.
+- GPS required.
+- GPS optional.
+- Camera unavailable.
+- Camera stopped and released properly.
+
+## Deletion
+- Client can submit eligible request.
+- Owner can approve/reject.
+- Rejection requires a reason.
+- Approved deletion removes the specified eligible data.
+- Billing and audit retention rules remain intact.
+
+## Payments
+- Pending payment does not activate paid access.
+- Approval activates correct entitlements.
+- Rejection does not activate access.
+- Duplicate transaction references are handled safely.
+
+## Build
+- TypeScript type check.
+- Frontend production build.
+- Backend build.
+- Database migration tests.
+- API integration tests.
+- SDK build tests for supported platforms.
+
+Never report a test as passed unless it has actually run successfully.
+
+---
+
+# 33. IMPLEMENTATION PRIORITY
+
+Build in this order:
+
+PHASE 1:
+- Inspect existing code and architecture.
+- Establish database and backend structure.
+- Authentication and roles.
+- Owner Portal security.
+- Client Portal security.
+- Tenant isolation.
+
+PHASE 2:
+- Client management.
+- Application registration.
+- Application binding.
+- License management.
+- API key generation and rotation.
+- Application transfer.
+
+PHASE 3:
+- Real face detection.
+- Face recognition model integration.
+- Face enrollment.
+- Face verification.
+- Liveness and anti-spoofing.
+- Duplicate face detection.
+
+PHASE 4:
+- Complete voice instruction queue.
+- Camera permission handling.
+- GPS integration.
+- Live FaceAuth Tester.
+
+PHASE 5:
+- Verification history.
+- Duplicate alerts.
+- Deletion requests.
+- Device management.
+- Security monitoring.
+
+PHASE 6:
+- Subscription plans.
+- Payments.
+- API analytics.
+- Owner monitoring.
+
+PHASE 7:
+- Web SDK.
+- Android SDK.
+- iOS SDK.
+- Flutter SDK.
+- React Native SDK.
+- Documentation and sample apps.
+
+PHASE 8:
+- Full automated testing.
+- Security review.
+- Performance review.
+- Production readiness report.
+
+---
+
+# 34. FINAL DEVELOPMENT INSTRUCTIONS
+
+Before making changes:
+
+1. Inspect all existing files.
+2. Identify the actual frontend and backend frameworks.
+3. Identify the current database and migration system.
+4. Identify which features already work.
+5. Identify incomplete or mocked functionality.
+6. Identify security issues.
+7. Prepare a concise implementation plan.
+
+Then implement the platform without destroying working functionality.
+
+For each phase:
+
+- Make the actual code changes.
+- Run the relevant tests.
+- Fix errors.
+- Report verified results.
+- List remaining dependencies.
+- Do not move forward by silently ignoring failed tests.
+
+Do not replace working face filters, camera functionality, or other unrelated existing features.
+
+Do not make destructive changes without explaining their impact.
+
+Do not use fake data to make dashboards look complete. If the database is empty, show a proper empty state.
+
+Do not claim production readiness until real authentication, biometric processing, backend security, database persistence, and platform testing are verified.
+
+## FINAL GOAL
+
+Deliver a secure, scalable, commercial-grade **INCORRUPT FaceAuth SDK** owned by **INCORRUPT PRIVATE LIMITED**, with one protected Owner Portal, isolated Client Portals, real face authentication, liveness, duplicate detection, complete API and license management, controlled application transfers, payments, GPS, voice guidance, verification deletion workflows, multi-platform SDKs, and complete integration documentation.
+
+Start by inspecting the existing project and reporting its current state. Then implement Phase 1 without breaking existing functionality.
