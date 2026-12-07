@@ -2,6 +2,9 @@
   command = "npm run build:netlify"
   publish = "dist"
 
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "NODE_ENV"
+
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
