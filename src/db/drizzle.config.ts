@@ -3,37 +3,53 @@ import * as dotenv from 'dotenv';
 
 dotenv.config();
 
-const sqlHost = process.env.SQL_HOST;
-const sqlDbName = process.env.SQL_DB_NAME;
-const user = process.env.SQL_ADMIN_USER;
-const password = process.env.SQL_ADMIN_PASSWORD;
-const usePglite = process.env.USE_PGLITE === 'true' || !sqlHost?.trim();
+const connectionString =
+  process.env.DATABASE_URL?.trim() || process.env.NETLIFY_DATABASE_URL?.trim() || '';
+const sqlHost = process.env.SQL_HOST?.trim();
+const sqlDbName = process.env.SQL_DB_NAME?.trim();
+const user = process.env.SQL_ADMIN_USER?.trim() || process.env.SQL_USER?.trim();
+const password = process.env.SQL_ADMIN_PASSWORD?.trim() || process.env.SQL_PASSWORD?.trim();
+const usePglite =
+  !connectionString &&
+  !sqlHost &&
+  (process.env.USE_PGLITE === 'true' || process.env.NODE_ENV !== 'production');
 
 export default defineConfig(
-  usePglite
+  connectionString
     ? {
         schema: './src/db/schema.ts',
         out: './drizzle',
         dialect: 'postgresql',
-        driver: 'pglite',
         schemaFilter: ['public'],
         dbCredentials: {
-          url: process.env.PGLITE_DATA_DIR || './.local-pgdata',
+          url: connectionString,
         },
         verbose: true,
       }
-    : {
-        schema: './src/db/schema.ts',
-        out: './drizzle',
-        dialect: 'postgresql',
-        schemaFilter: ['public'],
-        dbCredentials: {
-          host: sqlHost!,
-          user: user!,
-          password: password!,
-          database: sqlDbName!,
-          ssl: false,
-        },
-        verbose: true,
-      }
+    : usePglite
+      ? {
+          schema: './src/db/schema.ts',
+          out: './drizzle',
+          dialect: 'postgresql',
+          driver: 'pglite',
+          schemaFilter: ['public'],
+          dbCredentials: {
+            url: process.env.PGLITE_DATA_DIR || './.local-pgdata',
+          },
+          verbose: true,
+        }
+      : {
+          schema: './src/db/schema.ts',
+          out: './drizzle',
+          dialect: 'postgresql',
+          schemaFilter: ['public'],
+          dbCredentials: {
+            host: sqlHost!,
+            user: user!,
+            password: password!,
+            database: sqlDbName!,
+            ssl: false,
+          },
+          verbose: true,
+        }
 );

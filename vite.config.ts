@@ -25,6 +25,11 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          const faceApiModels = path.resolve(__dirname, 'node_modules/@vladmandic/face-api/model');
+          const distFaceApiModels = path.resolve(distDir, 'models/faceapi');
+          if (fs.existsSync(distDir) && fs.existsSync(faceApiModels)) {
+            fs.cpSync(faceApiModels, distFaceApiModels, {recursive: true, force: true});
+          }
         },
       },
     ],
