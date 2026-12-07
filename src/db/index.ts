@@ -37,7 +37,7 @@ export const createPool = () => {
       global._postgresPool = new Pool({
         connectionString,
         ssl: isLocal ? false : { rejectUnauthorized: false },
-        max: 10,
+        max: isServerlessOrProd ? 3 : 10,
         connectionTimeoutMillis: 15000,
       });
     } else {
